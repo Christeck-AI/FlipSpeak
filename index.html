@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipSpeak</title>
+<meta name="description" content="Voice and text translation on your device. Traducción de voz y texto en tu dispositivo.">
+<style>
+  :root { --ink: #0f172a; --soft: #475569; --paper: #fff; --line: #e2e8f0; --accent: #1d4ed8; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e2e8f0; --soft: #94a3b8; --paper: #0b1220; --line: #1e293b; --accent: #7dd3fc; } }
+  body { font: 17px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 44rem; padding: 24px 16px 64px; color: var(--ink); background: var(--paper); }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .date { color: var(--soft); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>FlipSpeak</h1>
+<p><a href="?lang=es#privacy">Español</a> · <a href="?lang=en#privacy">English</a></p>
+
+<div lang="es">
+<p>Traduce voz y texto dentro de tu dispositivo. Tras descargar una vez el modelo de traducción, funciona sin conexión.</p>
+</div>
+<div lang="en">
+<p>Translates voice and text on your device. After downloading the translation model once, it works offline.</p>
+</div>
+
+<section id="privacy">
+<div lang="es">
+<h2>Política de privacidad</h2>
+<p class="date">Vigente desde: 2026-12-30</p>
+<ul>
+<li><strong>Tu voz y tus textos no salen de tu dispositivo.</strong> FlipSpeak escucha, traduce y habla en el teléfono. No hay cuentas, publicidad ni seguimiento, y nosotros no recibimos datos tuyos.</li>
+<li><strong>Micrófono.</strong> Se usa solo mientras dictas, para convertir tu voz en texto. El audio no se guarda.</li>
+<li><strong>Descarga de modelos.</strong> La app se conecta para descargar los modelos de traducción desde <code>huggingface.co</code>, cuando tú lo pides. Ese servicio recibe, como en cualquier descarga, tu dirección IP y los datos técnicos de la conexión, y los trata según su propia política de privacidad.</li>
+<li><strong>Voz del sistema.</strong> En algunos idiomas habla la voz instalada en tu teléfono (de Apple, de Google o del fabricante). Esa voz se rige por los ajustes de tu teléfono y la política de su proveedor.</li>
+<li><strong>Almacenamiento.</strong> Las frases traducidas y tu glosario quedan en el espacio privado de la app. Puedes borrarlos desde la bóveda, y se eliminan al desinstalar la app. En iPhone y iPad pueden incluirse en la copia de seguridad del sistema (por ejemplo, iCloud) si la tienes activada.</li>
+<li><strong>Compartir.</strong> Tus frases solo salen de la app cuando tú las copias o exportas, hacia donde tú elijas.</li>
+<li><strong>Menores.</strong> La app no pide datos personales a nadie, tampoco a menores.</li>
+<li><strong>Cambios.</strong> Si esta política cambia, se publicará aquí con su nueva fecha.</li>
+</ul>
+</div>
+<div lang="en">
+<h2>Privacy policy</h2>
+<p class="date">Effective: 2026-12-30</p>
+<ul>
+<li><strong>Your voice and texts do not leave your device.</strong> FlipSpeak listens, translates and speaks on the phone. There are no accounts, ads or tracking, and we receive no data from you.</li>
+<li><strong>Microphone.</strong> Used only while you dictate, to turn your speech into text. Audio is not saved.</li>
+<li><strong>Model downloads.</strong> The app connects to download translation models from <code>huggingface.co</code>, when you ask it to. As with any download, that service receives your IP address and technical connection data, and handles them under its own privacy policy.</li>
+<li><strong>System voice.</strong> For some languages the app uses the voice installed on your phone (from Apple, Google or the manufacturer). That voice follows your phone settings and its provider's policy.</li>
+<li><strong>Storage.</strong> Translated phrases and your glossary stay in the app's private storage. You can delete them from the vault, and they are removed when you uninstall the app. On iPhone and iPad they may be included in the system backup (for example, iCloud) if you have it turned on.</li>
+<li><strong>Sharing.</strong> Your phrases leave the app only when you copy or export them, to wherever you choose.</li>
+<li><strong>Children.</strong> The app asks no one for personal data, including children.</li>
+<li><strong>Changes.</strong> If this policy changes, it will be published here with its new date.</li>
+</ul>
+</div>
+</section>
+
+<section id="support">
+<h2>Support · Soporte</h2>
+<p><a href="mailto:chris.ai.teck@gmail.com">chris.ai.teck@gmail.com</a></p>
+</section>
+<script>
+  // One language at a time; without JavaScript both stay visible.
+  (function () {
+    var asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
+    var lang = asked.slice(0, 2) === 'es' ? 'es' : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('div[lang]').forEach(function (d) { d.hidden = d.lang !== lang; });
+  })();
+</script>
+</body>
+</html>
